@@ -63,11 +63,11 @@ stickers = load_stickers()
 
 # ---- Screenshot 1: Hero ----
 def shot1():
-    bg = vgradient((250, 244, 228), (214, 226, 196)).convert("RGBA")
+    bg = vgradient((236, 244, 252), (196, 214, 236)).convert("RGBA")
     d = ImageDraw.Draw(bg)
-    center_text(d, W/2, 150, "クール農家スタンプ", font(FONT_B, 92), (60, 70, 40))
-    center_text(d, W/2, 300, "サングラス農家のクールな", font(FONT_M, 52), (90, 100, 70))
-    center_text(d, W/2, 372, "スタンプ32種", font(FONT_M, 52), (90, 100, 70))
+    center_text(d, W/2, 150, "クールiMacスタンプ", font(FONT_B, 92), (40, 55, 80))
+    center_text(d, W/2, 300, "iMacキャラのクールな", font(FONT_M, 52), (70, 90, 120))
+    center_text(d, W/2, 372, "スタンプ20種", font(FONT_M, 52), (70, 90, 120))
     rounded_card(bg, (90, 560, W-90, H-180), 60, (255, 255, 255, 235))
     grid(bg, stickers[:9], (150, 640, W-150, 640 + (W-300)), 3, 320)
     bg.convert("RGB").save(os.path.join(OUT, "01_hero.png"))
@@ -90,16 +90,16 @@ def shot2():
     # sticker drawer panel
     rounded_card(bg, (0, 1500, W, H), 56, (255, 255, 255, 255))
     d.rounded_rectangle((W/2-70, 1540, W/2+70, 1556), radius=8, fill=(210, 210, 215))
-    center_text(d, W/2, 1590, "クール農家スタンプ", font(FONT_M, 44), (90, 100, 70))
+    center_text(d, W/2, 1590, "クールiMacスタンプ", font(FONT_M, 44), (70, 90, 120))
     grid(bg, stickers[8:20], (70, 1700, W-70, H-80), 4, 240)
     bg.convert("RGB").save(os.path.join(OUT, "02_drawer.png"))
 
 # ---- Screenshot 3: Full grid ----
 def shot3():
-    bg = vgradient((245, 236, 220), (206, 222, 190)).convert("RGBA")
+    bg = vgradient((238, 245, 252), (200, 218, 238)).convert("RGBA")
     d = ImageDraw.Draw(bg)
-    center_text(d, W/2, 160, "全32種類", font(FONT_B, 96), (60, 70, 40))
-    center_text(d, W/2, 300, "毎日のトークにクールをひとつまみ", font(FONT_M, 46), (90, 100, 70))
+    center_text(d, W/2, 160, "全20種類", font(FONT_B, 96), (40, 55, 80))
+    center_text(d, W/2, 300, "毎日のトークにクールをひとつまみ", font(FONT_M, 46), (70, 90, 120))
     rounded_card(bg, (70, 470, W-70, H-150), 56, (255, 255, 255, 235))
     grid(bg, stickers[:20], (120, 540, W-120, H-220), 4, 250)
     bg.convert("RGB").save(os.path.join(OUT, "03_grid.png"))

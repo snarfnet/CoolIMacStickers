@@ -60,10 +60,10 @@ def grid(canvas, stickers, box, cols):
 def render(W, H, stickers, title, subtitle):
     portrait_ratio = W / H
     cols = 3 if portrait_ratio < 0.6 else 4
-    bg = vgradient(W, H, (250, 244, 228), (214, 226, 196)).convert("RGBA")
+    bg = vgradient(W, H, (236, 244, 252), (196, 214, 236)).convert("RGBA")
     d = ImageDraw.Draw(bg, "RGBA")
-    center_text(d, W/2, int(H*0.045), title, font(FONT_B, int(W*0.072)), (60, 70, 40))
-    center_text(d, W/2, int(H*0.115), subtitle, font(FONT_M, int(W*0.036)), (90, 100, 70))
+    center_text(d, W/2, int(H*0.045), title, font(FONT_B, int(W*0.072)), (40, 55, 80))
+    center_text(d, W/2, int(H*0.115), subtitle, font(FONT_M, int(W*0.036)), (70, 90, 120))
     card = (int(W*0.06), int(H*0.185), int(W*0.94), int(H*0.955))
     d.rounded_rectangle(card, radius=int(W*0.045), fill=(255, 255, 255, 235))
     pad = int(W*0.04)
@@ -75,9 +75,9 @@ def main():
     for dtype, (W, H) in SIZES.items():
         folder = os.path.join(OUT, dtype)
         os.makedirs(folder, exist_ok=True)
-        render(W, H, stickers, "クール農家スタンプ", "サングラス農家のクールなスタンプ32種").save(
+        render(W, H, stickers, "クールiMacスタンプ", "iMacキャラのクールなスタンプ20種").save(
             os.path.join(folder, "01.png"))
-        render(W, H, stickers, "全32種類", "毎日のトークにクールをひとつまみ").save(
+        render(W, H, stickers, "全20種類", "毎日のトークにクールをひとつまみ").save(
             os.path.join(folder, "02.png"))
         print(f"{dtype} {W}x{H}: 2 screenshots")
     print("done")
