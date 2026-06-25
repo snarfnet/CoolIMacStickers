@@ -1,0 +1,77 @@
+name: CoolFarmerStickers
+options:
+  bundleIdPrefix: com.amasaki
+  deploymentTarget:
+    iOS: "13.0"
+
+settings:
+  base:
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 83VGKGSQUH
+    CODE_SIGN_STYLE: Automatic
+    # actool に iMessage App Icon を AppIcon として認識させる（両ターゲット共通）。
+    # これが無いと ITMS-90546（asset catalog 欠落）で却下される。
+    ASSETCATALOG_COMPILER_APPICON_NAME: "iMessage App Icon"
+
+targets:
+  # ホストアプリ（Messages製品タイプ・コード無し）。Stickerは Extension 経由で配信されるため
+  # 単一ターゲットでは Apple が処理中に黙って破棄する。必ず Extension を内包する2ターゲット構成にする。
+  CoolFarmerStickers:
+    type: application.messages
+    platform: iOS
+    sources:
+      - App/Stickers.xcstickers
+    dependencies:
+      - target: CoolFarmerStickersExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.amasaki.coolimacstickers
+        PRODUCT_NAME: CoolFarmerStickers
+        LD_RUNPATH_SEARCH_PATHS: ""
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: クールiMacスタンプ
+        CFBundleDisplayName: クールiMacスタンプ
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundlePackageType: APPL
+        LSApplicationCategoryType: public.app-category.stickers
+        LSRequiresIPhoneOS: true
+
+  # Sticker Pack Extension（Stickers.xcstickers を内包し PlugIns/*.appex として配信される本体）
+  CoolFarmerStickersExtension:
+    type: app-extension.messages-sticker-pack
+    platform: iOS
+    sources:
+      - App/Stickers.xcstickers
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.amasaki.coolimacstickers.StickerPackExtension
+        PRODUCT_NAME: CoolFarmerStickersExtension
+        LD_RUNPATH_SEARCH_PATHS: ""
+    info:
+      path: App/Extension-Info.plist
+      properties:
+        CFBundleDisplayName: クールiMacスタンプ
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundlePackageType: "$(PRODUCT_BUNDLE_PACKAGE_TYPE)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.message-payload-provider
+          NSExtensionPrincipalClass: StickerBrowserViewController
+
+schemes:
+  CoolFarmerStickers:
+    build:
+      targets:
+        CoolFarmerStickersExtension: all
+        CoolFarmerStickers: all
+      parallelizeBuild: true
+      buildImplicitDependencies: true
+    archive:
+      config: Release
+    run:
+      launchAutomaticallySubstyle: 2
